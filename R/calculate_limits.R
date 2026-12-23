@@ -76,13 +76,13 @@ calculate_limits <- function(df_ci = df_ci
       ncols <- ncol(df_ci)
 
       df_ci[, ncols + 1] <- multiplier *
-        (1 - (1.959964 * sqrt((df_ci$s^2 + tau2))))
+        (pmax(0, 1 - (1.959964 * sqrt((df_ci$s^2 + tau2))))^2)
       df_ci[, ncols + 2] <- multiplier *
-        (1 + (1.959964 * sqrt((df_ci$s^2 + tau2))))
+        ((1 + (1.959964 * sqrt((df_ci$s^2 + tau2))))^2)
       df_ci[, ncols + 3] <- multiplier *
-        (1 - (3.090232 * sqrt((df_ci$s^2 + tau2))))
+        (pmax(0, 1 - (3.090232 * sqrt((df_ci$s^2 + tau2))))^2)
       df_ci[, ncols + 4] <- multiplier *
-        (1 + (3.090232 * sqrt((df_ci$s^2 + tau2))))
+        ((1 + (3.090232 * sqrt((df_ci$s^2 + tau2))))^2)
     }
 
   } else if (data_type == "RC") {

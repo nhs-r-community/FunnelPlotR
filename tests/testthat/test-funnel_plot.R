@@ -39,7 +39,7 @@ test_that("`funnel_plot()` works with input and returns expected list", {
   expect_s3_class(c[[3]], "data.frame")
   expect_length(c[[3]]$group, 6)
   expect_length(c[[3]], 20)
-  expect_lt(b[[3]]$OD95LCL[5], c[[3]]$OD95LCL[5])
+  expect_gt(b[[3]]$OD95LCL[5], c[[3]]$OD95LCL[5])
   expect_equal(source_data(c)$highlight[1], "1")
 
   d <- funnel_plot(dt, num, denom, group, draw_adjusted = FALSE
